@@ -3,7 +3,7 @@
 雪の露天風呂で、お猪口を傾けたり頭にタオルを乗せたりして気持ちよさそうにしている猿たちに、
 **うしろから見つからずに忍び寄り、肩をトントン**するゲーム。全員トントンでクリア。
 
-- 入口: GASHIN GAME のメニュー5枚目「SHINOBI ONSEN」（別ページ `onsen/` へ飛ぶ）／直接 `https://gashin-game.vercel.app/onsen/`
+- 入口: GASHIN GAME のメニュー5枚目「SHINOBI ONSEN」（別ページ `onsen/` へ飛ぶ）／直接 `https://game.gashin.me/onsen/`
 - 技術: Three.js r187（**CDN でなく `js/three.module.min.js` に同梱**・esbuild で1本に minify・190KB gzip）＋ Web Audio（音はすべてその場で合成・音のファイルは無い）。ビルド不要の ES module
 - 形・模様はすべてプロシージャル（Blender・画像生成は使っていない。毛並み・手ぬぐいの柄も canvas で描く）。`card.png`/`icon-*.png` はゲーム自身を描いて縮めた物
 

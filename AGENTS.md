@@ -10,6 +10,7 @@
    - 回転・軌道・敵 AI：`web/uchiage/uchiage.js`
    - 物理演算：`web/hiragana/hiragana.js`
    - 3D：`web/onsen/`
+   - AI が URL だけで作った見本：`web/onigiri/onigiri.js`（作った時の記録は `docs/EXAMPLE_ONIGIRI.md`）
 
 ハマりやすい所は [docs/MAKING.md](docs/MAKING.md) の「ハマった所」にあります。iPhone の音・拡大・押しっぱなしの話なので、作る前に一度読んでください。
 
@@ -61,7 +62,7 @@ python3 tools/new_game.py <id> "<TITLE>" "<ひらがなの よみ>"
 - **画面の文を変えたら `python3 tools/build_font.py`** を回す。回さないと、新しい字が □ になる。`new_game.py` は自動で回す。
 - 美咲ゴシックには ◀ ▶ ⌂ が無い。ゲーム画面の中では ← → を使う。
 - ゲーム中の画面は 30fps 固定。`update()` は1コマに1回、`draw()` は描くだけにする（状態を変えない）。
-- 公開は、自分の Vercel で `cd web && vercel deploy --prod` するか、どの静的ホスティングにでも `web/` を置く。検索エンジンに載せたくない時は、`web/vercel.json` の `X-Robots-Tag` を残す。
+- 公開は `npx wrangler deploy`（リポジトリのいちばん上の `wrangler.jsonc` が `web/` を配る）。どの静的ホスティングに `web/` を置いても動く。検索エンジンに載せたくない時は `web/_headers`（Cloudflare）と `web/vercel.json`（Vercel）の `X-Robots-Tag` を残す。
 
 ## 作者に返す報告
 

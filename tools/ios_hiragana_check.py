@@ -6,7 +6,7 @@
 import sys
 from ios_wd import *
 
-URL = sys.argv[1] if len(sys.argv) > 1 else "https://gashin-game.vercel.app/"
+URL = sys.argv[1] if len(sys.argv) > 1 else "https://game.gashin.me/"
 H = "__games.hiragana"
 ok = True
 

@@ -3,7 +3,7 @@
 情報基礎2 の Pyxel ゲームを HTML5 Canvas + Web Audio にそのまま移したのが始まり。今は 2D 3本＋3D 1本（＋刺し放題）を最初の画面で選ぶ。新しいゲームの足し方は ../docs/NEW_GAME.md（公開版）。
 ルール・確率・速度・演出は元の main.py と同じ数値。
 
-- 公開先: **https://gashin-game.vercel.app**（Vercel の静的配信・`tools/deploy.sh`）。古い URL（keio-mogura.*.workers.dev / sfc-arcade.vercel.app）は転送のみ。検索エンジンには載せない（meta robots と `X-Robots-Tag`）
+- 公開先: **https://game.gashin.me**（Cloudflare Workers の静的配信・`tools/deploy.sh`）。古い URL（keio-mogura.*.workers.dev / sfc-arcade.vercel.app / gashin-game.vercel.app / ゲーム.gashin.me）は転送のみ。検索エンジンには載せない（meta robots と `X-Robots-Tag`）
 - 出し方: **`tools/deploy.sh`**（commit・push 済みの HEAD の `web/` だけを書き出して両方へ出す。origin より遅れていたら止まる）。直に `wrangler deploy` すると**作業中の別のゲームの未コミットのファイルまで公開される**（この repo は複数のセッションが同じ作業ツリーで同時にゲームを作る）
 - 手元で見る: `cd web && python3 -m http.server 8000`
 

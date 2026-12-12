@@ -1,6 +1,6 @@
 from ios_wd import *
 G=lambda n: f"__games.{n}"
-go("https://gashin-game.vercel.app/"); time.sleep(2.5)
+go("https://game.gashin.me/"); time.sleep(2.5)
 print("start", js("return [App.name, Sound.ctx.state, Sound.unlocked]"))
 tapsel("[data-key=RIGHT]"); time.sleep(1)
 print("sel", js("return [document.querySelector('[data-key=RIGHT]').className]"))

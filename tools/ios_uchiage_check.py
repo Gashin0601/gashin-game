@@ -4,7 +4,7 @@
 """
 import sys
 from ios_wd import *
-URL = sys.argv[1] if len(sys.argv) > 1 else "https://gashin-game.vercel.app/"
+URL = sys.argv[1] if len(sys.argv) > 1 else "https://game.gashin.me/"
 U = "__games.uchiage"
 go(URL); time.sleep(2)
 js("localStorage.clear(); localStorage.setItem('arcade-last','uchiage')"); go(URL); time.sleep(3)

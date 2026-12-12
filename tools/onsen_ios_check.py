@@ -8,7 +8,7 @@
 import json, os, subprocess, sys, time, urllib.request
 SID, UDID = os.environ["SID"], os.environ["UDID"]
 PORT = os.environ.get("PORT", "4725")
-URL = sys.argv[1] if len(sys.argv) > 1 else "https://gashin-game.vercel.app/"
+URL = sys.argv[1] if len(sys.argv) > 1 else "https://game.gashin.me/"
 B = f"http://localhost:{PORT}/session/{SID}"
 OUT = os.environ.get("OUT", "/tmp/onsen_ios")
 os.makedirs(OUT, exist_ok=True)
