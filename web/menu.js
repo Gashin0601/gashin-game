@@ -11,7 +11,7 @@ const GAMES = [
 ].concat(
   // 新しいゲームは App.register(id, { menu: { title, sub, keys }, card(), ... }) だけでここに並ぶ（docs/NEW_GAME.md）
   Object.entries(App.games).filter(([id, g]) => g.menu && !BUILTIN.has(id)).map(([id, g]) => ({ id, ...g.menu }))
-).filter((g) => g.href || App.games[g.id]); // 入っていないゲーム（OSS 版の刺し放題など）はカードを出さない
+).filter((g) => g.href || App.games[g.id]); // 読み込まれていないゲームはカードを出さない
 loadImage("onsen_card", "onsen/card.png");
 // カードは横に並べて、選んだものが真ん中に来るよう滑らせる（本数が増えてもそのまま並ぶ）
 const CARD_W = 112, CARD_H = 150, CARD_Y = 36, GAP = 14;
@@ -54,7 +54,7 @@ const Menu = {
     GAMES.forEach((g, i) => circ(Math.round(dx + i * 10), 194, i === this.sel ? 2 : 1, i === this.sel ? "#ffff00" : "#5a64a8"));
     textCenter(204, GAMES[this.sel].keys, "#ffffff");
     if (this.frame % 40 < 28) textCenter(222, "← → でえらんで SPACE できめる", "#ffff00");
-    textCenter(244, "情報基礎2 2025 SFC", "#808080");
+    textCenter(244, "game.gashin.me", "#808080");
   },
   drawCard(i, g) {
     const x = Math.round(cardX(i)), y = CARD_Y, on = i === this.sel;

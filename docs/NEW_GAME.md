@@ -87,7 +87,7 @@ S_TITLE ──SPACE──▶ S_PLAY ──時間切れ/失敗──▶ S_RESULT 
   - 押してから中身を見るまで、1秒ほど待ちます（押した次のコマで状態が変わるため）。
 - **他のゲームを壊していないか**：メニューから全部のゲームを開いて、⌂（Esc）で戻れることを確かめます。
 - **本物の iPhone 版 Safari**：[MAKING.md](MAKING.md) の手順で、`tools/ios_wd.py` を使います。
-- **スクショ**：画面 393×852・`device_scale_factor=2` で撮り、幅 600 に縮めて `docs/screenshots/<id>_play.png` に置きます。README のゲーム表に1行足します。`hero.png`（5本を並べた画像）は作り直さなくて大丈夫です。
+- **スクショ**：画面 393×852・`device_scale_factor=2` で撮り、上の空いた所を切って高さ 600 に縮め、`docs/screenshots/<id>.png` に置きます。README のゲームの表にマスを1つ足します。`hero.png`（全部を並べた画像）は作り直さなくて大丈夫です。
 
 ---
 

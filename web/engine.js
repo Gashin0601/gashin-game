@@ -104,10 +104,24 @@ const Sound = {
     this.master.gain.value = this.muted ? 0 : 1;
     this.master.connect(this.ctx.destination);
   },
+  // 音は「絵が全部そろって画面が出たあと」に3本ずつ読む（起動時に全ゲームの音 約5MB を一度に取りに行くと、
+  // 遅い回線で画像がその後ろに詰まって「よみこみ中…」のまま開かなかった・2026-12-12）
+  queue: [], running: 0, started: false,
   load(key, url) {
-    if (!this.ctx || this.buffers[key]) return;
+    if (!this.ctx || key in this.buffers) return;
     this.buffers[key] = null;
-    fetch(url).then((r) => r.arrayBuffer())
+    this.queue.push([key, url]);
+    if (this.started) this._pump();
+  },
+  startLoading() { this.started = true; this._pump(); },
+  _pump() {
+    while (this.running < 3 && this.queue.length) {
+      const [key, url] = this.queue.shift(); this.running++;
+      this._fetch(key, url).finally(() => { this.running--; this._pump(); });
+    }
+  },
+  _fetch(key, url) {
+    return fetch(url).then((r) => r.arrayBuffer())
       .then((ab) => new Promise((res, rej) => this.ctx.decodeAudioData(ab, res, rej)))
       .then((buf) => { this.buffers[key] = buf; if (this.music && this.music.key === key) this._startMusic(); })
       .catch(() => {});
@@ -131,6 +145,8 @@ const Sound = {
     if (channel !== undefined) this.channels[channel] = s;
   },
   playMusic(key, volume = 1) {
+    const qi = this.queue.findIndex((q) => q[0] === key); // 鳴らしたい BGM がまだ順番待ちなら先頭へ
+    if (qi > 0) this.queue.unshift(this.queue.splice(qi, 1)[0]);
     if (this.music && this.music.key === key && this.musicSrc) return;
     this.stopMusic();
     this.music = { key, volume };
@@ -360,11 +376,13 @@ async function boot() {
   Sound.init();
   const loads = [];
   for (const g of Object.values(App.games)) if (g.load) loads.push(g.load());
-  await Promise.all(loads);
+  // 絵を待つのは最大4秒。遅い回線でも開く（間に合わなかった絵は届いた時から出る＝blt は無い絵を描かない）
+  await Promise.race([Promise.all(loads), new Promise((r) => setTimeout(r, 4000))]);
   Pad.init();
   layout();
   App.go("menu");
   document.body.classList.add("ready");
   requestAnimationFrame(loop);
+  Sound.startLoading();
 }
 window.addEventListener("load", boot);

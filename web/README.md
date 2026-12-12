@@ -1,6 +1,6 @@
 # GASHIN GAME（iPhone のブラウザで縦画面）— 開発メモ
 
-情報基礎2 の Pyxel ゲームを HTML5 Canvas + Web Audio にそのまま移したのが始まり。今は 2D 3本＋3D 1本（＋刺し放題）を最初の画面で選ぶ。新しいゲームの足し方は ../docs/NEW_GAME.md（公開版）。
+2D 5本＋3D 1本を最初の画面で選ぶ。新しいゲームの足し方は ../docs/NEW_GAME.md。
 ルール・確率・速度・演出は元の main.py と同じ数値。
 
 - 公開先: **https://game.gashin.me**（Cloudflare Workers の静的配信・`tools/deploy.sh`）。古い URL（keio-mogura.*.workers.dev / sfc-arcade.vercel.app / gashin-game.vercel.app / ゲーム.gashin.me）は転送のみ。検索エンジンには載せない（meta robots と `X-Robots-Tag`）
@@ -12,7 +12,7 @@
 | `engine.js` | 画面・美咲フォント・音・入力（btn/btnp）・30fps ループ・コントローラ・ゲーム切替 `App.go()` | — |
 | `menu.js` | 最初の画面（← → で選んで SPACE・カードを直接タップでも入る・前回のゲームが選ばれた状態で開く） | — |
 | `mogura/` | KEIO MOGURA | `../yukichi_mogura/main.py` |
-| `sashi/` | SASHIHOUDAI（刺し放題） | 友人の作品の Pyxel 版を移植（権利は作者にあるので OSS 版には入れていない。無ければメニューのカードが出ないだけ） |
+| `sashi/` | SASHIHOUDAI（刺し放題） | Pyxel 版を移植 |
 | `uchiage/` | UCHIAGEHOUDAI（うちあげほうだい）＝下の節 | 新作（Web が元） |
 | `hiragana/` | HIRAGANA BALANCE（ひらがなバランス）＝下の節 | 新作（Web が元） |
 | `onsen/` | SHINOBI ONSEN（湯けむり しのび足）＝**3D（Three.js）の別ページ**。メニューのカードから `location.href` で飛ぶ。構成と罠は [`onsen/README.md`](onsen/README.md) | 新作（Web が元） |

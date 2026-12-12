@@ -37,8 +37,10 @@
   // 3) Service Worker（オフラインで遊べる・2回目から即起動）。サイトの根に1つだけ置き、/onsen/ も同じ範囲に入れる
   if ("serviceWorker" in navigator && location.protocol === "https:") {
     var root = document.currentScript && document.currentScript.src ? new URL("./", document.currentScript.src).href : "/";
+    // 開いて 10 秒たってから登録する。登録すると全ゲーム（約5MB）を裏で取りに行くので、
+    // すぐ登録すると遅い回線で画面を出すための絵と取り合いになる（2026-12-12）
     window.addEventListener("load", function () {
-      navigator.serviceWorker.register(root + "sw.js", { scope: root }).catch(function () {});
+      setTimeout(function () { navigator.serviceWorker.register(root + "sw.js", { scope: root }).catch(function () {}); }, 10000);
     });
   }
 })();

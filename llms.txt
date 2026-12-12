@@ -1,6 +1,6 @@
 # GASHIN GAME
 
-> iPhone のブラウザで縦画面のまま遊ぶミニゲーム集（256×256 のドット絵＋下半分がキーボード風のコントローラ・ビルド不要の HTML/Canvas/JS・3D は Three.js）。AI に話しかけるだけで作られた。新しいゲームを足す手順と品質の条件は AGENTS.md。
+> iPhone のブラウザで縦画面のまま遊ぶミニゲーム集（256×256 のドット絵＋下半分がキーボード風のコントローラ・ビルド不要の HTML/Canvas/JS・3D は Three.js）。プロンプト1つでこのレベルのゲームが作れる。新しいゲームを足す手順と品質の条件は AGENTS.md。
 
 ## はじめに読む
 - [AGENTS.md](https://github.com/Gashin0601/gashin-game/blob/main/AGENTS.md): AI 向けの入口。地図と「このレベル」の条件
@@ -12,7 +12,7 @@
 - [web/uchiage/uchiage.js](https://github.com/Gashin0601/gashin-game/blob/main/web/uchiage/uchiage.js): 回転・軌道・敵 AI
 - [web/hiragana/hiragana.js](https://github.com/Gashin0601/gashin-game/blob/main/web/hiragana/hiragana.js): 物理演算（planck.js）
 - [web/onsen/](https://github.com/Gashin0601/gashin-game/tree/main/web/onsen): 3D（Three.js・別ページ）
-- [web/onigiri/onigiri.js](https://github.com/Gashin0601/gashin-game/blob/main/web/onigiri/onigiri.js): AI が URL だけで約8分で作った見本（記録は docs/EXAMPLE_ONIGIRI.md）
+- [web/onigiri/onigiri.js](https://github.com/Gashin0601/gashin-game/blob/main/web/onigiri/onigiri.js): ひな形から作った1本
 - [templates/canvas-game/game.js](https://github.com/Gashin0601/gashin-game/blob/main/templates/canvas-game/game.js): 新しいゲームのひな形
 
 ## 背景

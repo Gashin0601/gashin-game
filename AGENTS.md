@@ -10,7 +10,7 @@
    - 回転・軌道・敵 AI：`web/uchiage/uchiage.js`
    - 物理演算：`web/hiragana/hiragana.js`
    - 3D：`web/onsen/`
-   - AI が URL だけで作った見本：`web/onigiri/onigiri.js`（作った時の記録は `docs/EXAMPLE_ONIGIRI.md`）
+   - ひな形から作った1本：`web/onigiri/onigiri.js`
 
 ハマりやすい所は [docs/MAKING.md](docs/MAKING.md) の「ハマった所」にあります。iPhone の音・拡大・押しっぱなしの話なので、作る前に一度読んでください。
 
