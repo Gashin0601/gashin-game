@@ -115,11 +115,13 @@ function setupStage(idx, forTitle = false) {
 function setScreen(s) {
   G.screen = s; document.body.className = document.body.className.replace(/screen-\w+/g, "").trim() + " screen-" + s;
   for (const id of ["title", "pause", "result"]) $("#" + id).classList.toggle("hidden", id !== s);
+  syncSpace();
   Sound.setMusic(true);
   if (s !== "play") { Sound.setTension(0); $("#flash").classList.remove("tense"); }
 }
 function toTitle() {
-  setupStage(Math.min(unlocked(), STAGES.length) - 1, true);
+  G.sel = Math.min(unlocked(), STAGES.length) - 1;
+  setupStage(G.sel, true);
   G.playing = false; renderStageList(); setScreen("title");
   for (let i = 0; i < unlocked() && i < STAGES.length; i++) setTimeout(() => G.screen === "title" && world.prebuild(i), 1200 + i * 900);
 }
@@ -154,7 +156,7 @@ function renderStageList() {
   const b = save(), un = unlocked(), el = $("#stage-list"); el.innerHTML = "";
   STAGES.forEach((s, i) => {
     const r = b[i + 1], lock = i + 1 > un;
-    const bt = document.createElement("button"); bt.className = "stage" + (lock ? " locked" : ""); bt.dataset.stage = i;
+    const bt = document.createElement("button"); bt.className = "stage" + (lock ? " locked" : "") + (i === G.sel ? " sel" : ""); bt.dataset.stage = i;
     bt.innerHTML = `<span class="no">${["一", "二", "三"][i]}</span><span class="nm"><b>${s.name}</b><small>${lock ? "前の湯をクリアすると入れる" : s.desc}</small></span>` +
       `<span class="best">${r ? `<span class="rank">${r.rank}</span>${fmt(r.time)}・発見${r.found}` : lock ? "🔒" : "未クリア"}</span>`;
     onTap(bt, () => { if (lock) return; Sound.unlock(); startStage(i); });
@@ -174,8 +176,11 @@ addEventListener("keydown", (e) => {
     if (["Space", "Enter", "KeyF"].includes(e.code)) { e.preventDefault(); doTap(); }
     if (["Escape", "KeyP"].includes(e.code)) pause();
   } else if (G.screen === "pause" && ["Escape", "KeyP"].includes(e.code)) resume();
-  else if (G.screen === "title" && ["Space", "Enter"].includes(e.code)) { e.preventDefault(); startStage(Math.min(unlocked(), STAGES.length) - 1); }
-  else if (G.screen === "result" && ["Space", "Enter"].includes(e.code)) { e.preventDefault(); $("#btn-next").style.display !== "none" ? $("#btn-next").click() : $("#btn-retry").click(); }
+  else if (G.screen === "title" && ["ArrowUp", "KeyW"].includes(e.code)) selectStage(-1);
+  else if (G.screen === "title" && ["ArrowDown", "KeyS"].includes(e.code)) selectStage(1);
+  else if (G.screen === "title" && e.code === "Escape") goHome();
+  else if (G.screen !== "play" && ["Space", "Enter"].includes(e.code)) { e.preventDefault(); spaceAction(); }
+  if (e.code === "KeyR") openHowto();
   if (e.code === "KeyM") toggleMute();
   if (e.code.startsWith("Arrow")) e.preventDefault();
 });
@@ -189,8 +194,45 @@ function stickMove(e) {
   const r = stickEl.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, R = r.width * 0.36;
   let dx = e.clientX - cx, dy = e.clientY - cy; const l = Math.hypot(dx, dy); if (l > R) { dx *= R / l; dy *= R / l; }
   input.stick.x = dx / R; input.stick.y = -dy / R;
+  if (G.screen === "title" && Math.abs(input.stick.y) > 0.6 && performance.now() - stickSelT > 320) { stickSelT = performance.now(); selectStage(input.stick.y > 0 ? -1 : 1); }
   knob.style.transform = `translate(${dx}px, ${dy}px)`;
 }
+// ---------- 下の段（⌂ R SPACE 音）：ほかのゲームと同じ ----------
+function goHome() { Sound.play("ui", 0.5); try { localStorage.setItem("arcade-last", "onsen"); } catch (_) {} setTimeout(() => { location.href = "../"; }, 60); }
+function openHowto() { if (G.screen === "play") pause(); Sound.play("ui"); $("#howto").classList.remove("hidden"); syncSpace(); }
+function closeHowto() { Sound.play("ui"); $("#howto").classList.add("hidden"); localStorage.setItem("onsen-howto", "1"); syncSpace(); }
+function selectStage(d) {
+  if (G.screen !== "title") return;
+  const n = Math.min(unlocked(), STAGES.length), v = Math.max(0, Math.min(n - 1, G.sel + d));
+  if (v === G.sel) return;
+  G.sel = v; Sound.play("ui", 0.4); renderStageList(); setupStage(G.sel, true);
+}
+function spaceAction() {
+  if (!$("#howto").classList.contains("hidden")) return closeHowto();
+  if (G.screen === "title") return startStage(G.sel);
+  if (G.screen === "pause") return resume();
+  if (G.screen === "result") return $("#btn-next").style.display !== "none" ? startStage(Math.min(STAGES.length - 1, G.stageIdx + 1)) : startStage(G.stageIdx);
+  if (G.screen === "play") doTap();
+}
+function syncSpace() {
+  const sub = $("#space-sub"); if (!sub) return;
+  const howto = !$("#howto").classList.contains("hidden");
+  sub.textContent = howto ? "わかった" : G.screen === "pause" ? "つづける" : G.screen === "result" ? ($("#btn-next").style.display !== "none" ? "次の湯へ" : "もう一度") : "スタート";
+}
+function syncMute() { $("#mute-legend").textContent = Sound.muted ? "🔇" : "🔊"; $('[data-s="mute"]').setAttribute("aria-label", Sound.muted ? "音を出す" : "音を消す"); }
+function toggleMute() { Sound.setMuted(!Sound.muted); syncMute(); }
+document.querySelectorAll(".row.sys .key").forEach((b) => {
+  b.addEventListener("pointerdown", (e) => {
+    e.preventDefault(); Sound.unlock(); b.classList.add("down");
+    const k = b.dataset.s;
+    if (k === "home") goHome();
+    else if (k === "rule") openHowto();
+    else if (k === "space") spaceAction();
+    else if (k === "mute") toggleMute();
+  });
+  for (const ev of ["pointerup", "pointercancel", "pointerleave"]) b.addEventListener(ev, () => b.classList.remove("down"));
+});
+let stickSelT = 0;
 function stickEnd() { input.stick.id = null; input.stick.x = input.stick.y = 0; knob.style.transform = ""; }
 stickEl.addEventListener("pointerdown", (e) => { e.preventDefault(); Sound.unlock(); input.stick.id = e.pointerId; try { stickEl.setPointerCapture(e.pointerId); } catch (_) {} stickMove(e); });
 stickEl.addEventListener("pointermove", (e) => { if (e.pointerId === input.stick.id) stickMove(e); });
@@ -611,9 +653,8 @@ function tick(dt, draw) {
 }
 
 // ---------- ボタン ----------
-onTap($("#btn-howto"), () => { Sound.unlock(); Sound.play("ui"); $("#howto").classList.remove("hidden"); });
-onTap($("#btn-howto2"), () => { $("#howto").classList.remove("hidden"); });
-onTap($("#btn-howto-close"), () => { Sound.play("ui"); $("#howto").classList.add("hidden"); localStorage.setItem("onsen-howto", "1"); });
+onTap($("#btn-howto2"), () => openHowto());
+onTap($("#btn-howto-close"), () => closeHowto());
 onTap($("#btn-pause"), () => pause());
 onTap($("#btn-resume"), () => resume());
 onTap($("#btn-retry"), () => startStage(G.stageIdx));
@@ -621,13 +662,12 @@ onTap($("#btn-retry2"), () => startStage(G.stageIdx));
 onTap($("#btn-next"), () => startStage(Math.min(STAGES.length - 1, G.stageIdx + 1)));
 onTap($("#btn-totitle"), () => toTitle());
 onTap($("#btn-totitle2"), () => toTitle());
-function toggleMute() { Sound.setMuted(!Sound.muted); $("#btn-mute").textContent = Sound.muted ? "音 OFF" : "音 ON"; }
-onTap($("#btn-mute"), (e) => { e.stopPropagation(); Sound.unlock(); toggleMute(); });
-Sound.muted = localStorage.getItem("onsen-mute") === "1"; $("#btn-mute").textContent = Sound.muted ? "音 OFF" : "音 ON";
+Sound.muted = localStorage.getItem("mogura-muted") === "1"; syncMute();
+$("#title-hint").textContent = isTouch ? "湯をえらんで SPACE（湯を押しても はじまる）" : "↑ ↓ でえらんで SPACE ではじめる";
 
 // ---------- 起動 ----------
 resize();
 toTitle();
-if (!localStorage.getItem("onsen-howto")) $("#howto").classList.remove("hidden");
+if (!localStorage.getItem("onsen-howto")) { $("#howto").classList.remove("hidden"); syncSpace(); }
 document.body.classList.add("ready");
 requestAnimationFrame(frame);

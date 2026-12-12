@@ -18,6 +18,7 @@
 </head>
 <body class="screen-title">
 <div id="app">
+  <div id="screen-wrap">
   <div id="view">
     <canvas id="c"></canvas>
     <div id="marks"></div>
@@ -38,17 +39,6 @@
       <div id="toast"></div>
       <div id="keys-hint">WASD/矢印 移動・Shift しのび足・C しゃがむ・Space トントン・ドラッグ/Q E 視点</div>
     </div>
-  </div>
-
-  <div id="pad">
-    <div id="stick"><div id="stick-ring"></div><div id="knob"></div><span class="stick-label">うごく</span></div>
-    <div id="btns">
-      <button class="key toggle" data-b="sneak"><span class="legend">しのび足</span><span class="sub">足音を小さく</span></button>
-      <button class="key toggle" data-b="crouch"><span class="legend">しゃがむ</span><span class="sub">見つかりにくい</span></button>
-      <button class="key tap" data-b="tap" disabled><span class="legend">トントン</span><span class="sub">肩をたたく</span></button>
-    </div>
-  </div>
-
   <!-- タイトル -->
   <section class="overlay" id="title">
     <div class="title-inner">
@@ -58,11 +48,7 @@
         <div class="stamp">♨</div>
       </div>
       <div id="stage-list"></div>
-      <div class="title-btns">
-        <button class="btn ghost" id="btn-howto">あそびかた</button>
-        <a class="btn ghost" href="../" id="btn-arcade">⌂ ARCADE</a>
-        <button class="btn ghost small" id="btn-mute">音 ON</button>
-      </div>
+      <div class="title-hint" id="title-hint"></div>
     </div>
   </section>
 
@@ -116,8 +102,28 @@
     </div>
   </section>
 
-  <div id="loading">湯をわかしています…</div>
+  <div id="loading">よみこみ中…</div>
   <div id="error" class="hidden"></div>
+  </div>
+  </div>
+
+  <div id="pad" role="group" aria-label="コントローラー">
+    <div class="brand"><span class="led"></span><span class="brand-name">SHINOBI ONSEN</span></div>
+    <div id="ctrl">
+      <div id="stick"><div id="stick-ring"></div><div id="knob"></div><span class="stick-label">うごく</span></div>
+      <div id="btns">
+        <button class="key toggle" data-b="sneak"><span class="legend">しのび足</span><span class="sub">足音を小さく</span></button>
+        <button class="key toggle" data-b="crouch"><span class="legend">しゃがむ</span><span class="sub">見つかりにくい</span></button>
+        <button class="key tap" data-b="tap" disabled><span class="legend">トントン</span><span class="sub">肩をたたく</span></button>
+      </div>
+    </div>
+    <div class="row sys">
+      <button class="key home" data-s="home" aria-label="メニューにもどる"><span class="legend">⌂</span><span class="sub">メニュー</span></button>
+      <button class="key r" data-s="rule" aria-label="ルール"><span class="legend">R</span><span class="sub">ルール</span></button>
+      <button class="key space" data-s="space" aria-label="スペース"><span class="legend">SPACE</span><span class="sub" id="space-sub">スタート</span></button>
+      <button class="key mute" data-s="mute" aria-label="音を消す"><span class="legend" id="mute-legend">🔊</span><span class="sub">音</span></button>
+    </div>
+  </div>
 </div>
 <script type="module" src="js/game.js"></script>
 </body>

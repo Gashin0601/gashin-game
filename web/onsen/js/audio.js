@@ -48,7 +48,7 @@ export const Sound = {
     }
   },
   setMuted(m) {
-    this.muted = m; localStorage.setItem("onsen-mute", m ? "1" : "0");
+    this.muted = m; localStorage.setItem("mogura-muted", m ? "1" : "0"); // ほかのゲームと同じ設定を使う
     if (this.master) this.master.gain.setTargetAtTime(m ? 0 : 0.9, this.ctx.currentTime, 0.05);
   },
 
