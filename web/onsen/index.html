@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="しのび湯">
+<meta name="theme-color" content="#0e1130">
+<title>湯けむり しのび足 — 温泉の猿に忍び寄れ</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<script src="../pwa.js?v=20261212pwa"></script>
+<link rel="icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="screen-title">
+<div id="app">
+  <div id="view">
+    <canvas id="c"></canvas>
+    <div id="marks"></div>
+    <div id="flash"></div>
+    <div id="hud">
+      <div class="hud-row top">
+        <div class="hud-box" id="hud-stage"><span id="stage-name"></span><b id="timer">0:00</b></div>
+        <div class="hud-box" id="hud-monkeys"></div>
+        <div class="hud-box" id="hud-found" aria-label="見つかった回数"></div>
+        <button class="hud-btn" id="btn-pause" aria-label="ポーズ">Ⅱ</button>
+      </div>
+      <canvas id="map" width="240" height="240" aria-hidden="true"></canvas>
+      <div id="meters">
+        <div class="meter"><span>目</span><i><b id="m-eye"></b></i></div>
+        <div class="meter"><span>音</span><i><b id="m-ear"></b></i></div>
+        <div id="surface">板の間</div>
+      </div>
+      <div id="toast"></div>
+      <div id="keys-hint">WASD/矢印 移動・Shift しのび足・C しゃがむ・Space トントン・ドラッグ/Q E 視点</div>
+    </div>
+  </div>
+
+  <div id="pad">
+    <div id="stick"><div id="stick-ring"></div><div id="knob"></div><span class="stick-label">うごく</span></div>
+    <div id="btns">
+      <button class="key toggle" data-b="sneak"><span class="legend">しのび足</span><span class="sub">足音を小さく</span></button>
+      <button class="key toggle" data-b="crouch"><span class="legend">しゃがむ</span><span class="sub">見つかりにくい</span></button>
+      <button class="key tap" data-b="tap" disabled><span class="legend">トントン</span><span class="sub">肩をたたく</span></button>
+    </div>
+  </div>
+
+  <!-- タイトル -->
+  <section class="overlay" id="title">
+    <div class="title-inner">
+      <div class="logo">
+        <div class="logo-sub">温泉の猿に忍び寄れ</div>
+        <h1>湯けむり<br><span>しのび足</span></h1>
+        <div class="stamp">♨</div>
+      </div>
+      <div id="stage-list"></div>
+      <div class="title-btns">
+        <button class="btn ghost" id="btn-howto">あそびかた</button>
+        <a class="btn ghost" href="../" id="btn-arcade">⌂ ARCADE</a>
+        <button class="btn ghost small" id="btn-mute">音 ON</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- あそびかた -->
+  <section class="overlay hidden" id="howto">
+    <div class="card">
+      <h2>あそびかた</h2>
+      <ol class="howto">
+        <li><b>うしろから そっと近づき</b>、猿の肩を <b>トントン</b> しよう。全員たたけばクリア。</li>
+        <li>猿の<b>目に入る</b>と「？」がたまり、いっぱいで「<b class="red">！</b>」見つかる。<b>3回</b>見つかると猿はみんな逃げてしまう。</li>
+        <li><b>足音</b>に注意。速いほど大きい。<b>砂利</b>・<b>板の間</b>・<b>湯の中</b>はうるさく、<b>雪</b>と<b>飛び石</b>は静か。</li>
+        <li>「<b>ん？</b>」は振り返る合図。<b>大岩の陰</b>に入るか、<b>低い岩陰でしゃがむ</b>と見えない。止まっているだけでも見つかりにくい。</li>
+        <li>お猪口で<b>飲んでいる間</b>・<b>目を閉じている間</b>はチャンス。飲むほど酔って油断する（顔が赤くなる）。</li>
+        <li><b>鹿威し</b>が「コーン」と鳴ると、猿はそっちを向き、物音も聞こえにくくなる。</li>
+        <li>「？」が出ても <b>止まって しゃがめば</b>、少し離れていれば猿は見失う。<b>吹雪の湯</b>では、強く吹く間だけ 足音も姿も かくれる。</li>
+      </ol>
+      <div class="howto-keys">
+        <div><b>iPhone</b>：左下のスティックで移動・画面をなぞって視点・右下のボタン</div>
+        <div><b>Mac</b>：WASD/矢印で移動・Shift しのび足・C しゃがむ・Space トントン・ドラッグか Q/E で視点・Esc ポーズ</div>
+      </div>
+      <button class="btn" id="btn-howto-close">わかった</button>
+    </div>
+  </section>
+
+  <!-- ステージ紹介 -->
+  <section class="overlay hidden pass" id="intro">
+    <div class="intro-inner"><div class="intro-no" id="intro-no"></div><div class="intro-name" id="intro-name"></div><div class="intro-goal" id="intro-goal"></div></div>
+  </section>
+
+  <!-- ポーズ -->
+  <section class="overlay hidden" id="pause">
+    <div class="card small">
+      <h2>ひと休み</h2>
+      <button class="btn" id="btn-resume">つづける</button>
+      <button class="btn ghost" id="btn-retry2">はじめから</button>
+      <button class="btn ghost" id="btn-howto2">あそびかた</button>
+      <button class="btn ghost" id="btn-totitle2">タイトルへ</button>
+    </div>
+  </section>
+
+  <!-- 結果 -->
+  <section class="overlay hidden" id="result">
+    <div class="card">
+      <div class="res-head" id="res-head"></div>
+      <div class="res-rank" id="res-rank"></div>
+      <div class="res-rows" id="res-rows"></div>
+      <div class="res-best" id="res-best"></div>
+      <button class="btn" id="btn-next">次の湯へ</button>
+      <button class="btn ghost" id="btn-retry">もう一度</button>
+      <button class="btn ghost" id="btn-totitle">タイトルへ</button>
+    </div>
+  </section>
+
+  <div id="loading">湯をわかしています…</div>
+  <div id="error" class="hidden"></div>
+</div>
+<script type="module" src="js/game.js"></script>
+</body>
+</html>

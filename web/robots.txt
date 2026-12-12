@@ -1,0 +1,3 @@
+# 検索エンジンに載せない。ページ側は <meta name="robots" content="noindex"> と X-Robots-Tag でも止めている。
+User-agent: *
+Disallow:
