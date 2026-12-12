@@ -191,6 +191,8 @@ const App = {
     Input.clear(); Pad.releaseAll(); Input.releaseAll();
     this.name = name; this.current = this.games[name];
     document.body.dataset.mode = name;
+    const brand = document.querySelector(".brand-name"); // 新しいゲームの名前をコントローラの上に（既存のゲームは index.html の CSS が勝つ）
+    if (brand) brand.dataset.title = (this.current.menu && this.current.menu.title) || "";
     if (this.current.enter) this.current.enter();
     if (name !== "menu") localStorage.setItem("arcade-last", name);
     Pad.sync();

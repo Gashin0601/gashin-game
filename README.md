@@ -10,6 +10,21 @@
 
 *A collection of portrait-mode mini games for the iPhone browser, with a keyboard-style on-screen controller. Everything, from porting a university Pyxel game to three brand-new games (including a Three.js 3D stealth game), was built in one afternoon by talking to Claude Code from a phone chat. All prompts are in [docs/PROMPTS.md](docs/PROMPTS.md).*
 
+## AI で新しいゲームを作る
+
+このリポジトリの URL を AI（Claude Code・Codex・Cursor など）に渡せば、同じレベルのゲームを1本足せるようにしてあります。AI 向けの入口は [AGENTS.md](AGENTS.md) です。Claude Code は `CLAUDE.md` から、そのほかの AI は `AGENTS.md` から自動で読みます。Web 版の AI 向けには [llms.txt](llms.txt) も置いています。
+
+```text
+https://github.com/Gashin0601/gashin-game を読んで。AGENTS.md の手順で、
+「（遊びの説明を1〜3行）」というゲームを足して。
+他のゲームと同じトーンで、「このレベル」の条件を全部満たすまで止まらずに仕上げて。
+```
+
+AI がすることは次のとおりです。
+1. `python3 tools/new_game.py <id> "<TITLE>" "<よみ>"` で受け皿を作る。メニューのカード・読み込み・字の焼き直しまで済み、見本のゲームがそのまま遊べる状態になる。
+2. 手本（反射＝KEIO MOGURA、軌道と敵＝うちあげほうだい、物理＝ひらがなバランス、3D＝湯けむり しのび足）を読んで、`Game` を書き換える。
+3. ボットで回して難しさを決め、ブラウザ（できれば本物の iPhone 版 Safari）で通して確かめる。
+
 ---
 
 ## ゲーム
@@ -61,7 +76,9 @@ web/                    公開するもの全部（ここを静的に配るだ�
   mogura/ uchiage/ hiragana/   各ゲーム（Canvas 2D）
   onsen/                湯けむり しのび足（Three.js・別ページ）
   pwa.js sw.js manifest.webmanifest   拡大させない・ホーム画面アプリ・オフライン
-tools/                  絵・音・字形の生成、ボット、iPhone Safari の通しテスト、公開
+tools/                  新しいゲームの受け皿（new_game.py）・絵・音・字形の生成・ボット・iPhone Safari の通しテスト・公開
+templates/canvas-game/  新しいゲームのひな形（そのまま遊べる見本）
+AGENTS.md CLAUDE.md llms.txt .claude/skills/   AI 向けの入口
 art_raw/                Codex の画像生成で描いた元の絵
 original/keio-mogura-pyxel/   授業で作った元の Pyxel 版 KEIO MOGURA（設計書つき）
 docs/                   プロンプト全文・作り方・スクリーンショット
@@ -69,6 +86,9 @@ docs/                   プロンプト全文・作り方・スクリーンシ�
 
 ## ドキュメント
 
+- [AGENTS.md](AGENTS.md) — AI 向けの入口：地図と「このレベル」の条件
+- [docs/NEW_GAME.md](docs/NEW_GAME.md) — 新しいゲームの作り方（2D・3D）
+- [docs/ENGINE.md](docs/ENGINE.md) — 共通の土台 `web/engine.js` の使い方
 - [docs/PROMPTS.md](docs/PROMPTS.md) — 作者が AI に送った言葉の全文と時系列
 - [docs/MAKING.md](docs/MAKING.md) — どう作ったか：並行で作る仕組み・道具・iPhone での確かめ方・ハマった所
 - [web/README.md](web/README.md) — 開発メモ（設計と罠）

@@ -1,0 +1,19 @@
+# GASHIN GAME
+
+> iPhone のブラウザで縦画面のまま遊ぶミニゲーム集（256×256 のドット絵＋下半分がキーボード風のコントローラ・ビルド不要の HTML/Canvas/JS・3D は Three.js）。AI に話しかけるだけで作られた。新しいゲームを足す手順と品質の条件は AGENTS.md。
+
+## はじめに読む
+- [AGENTS.md](https://github.com/Gashin0601/gashin-game/blob/main/AGENTS.md): AI 向けの入口。地図と「このレベル」の条件
+- [docs/NEW_GAME.md](https://github.com/Gashin0601/gashin-game/blob/main/docs/NEW_GAME.md): 新しいゲームの作り方（2D は tools/new_game.py で1コマンド・3D は web/onsen が手本）
+- [docs/ENGINE.md](https://github.com/Gashin0601/gashin-game/blob/main/docs/ENGINE.md): 共通の土台 web/engine.js の使い方
+
+## 手本のソース
+- [web/mogura/mogura.js](https://github.com/Gashin0601/gashin-game/blob/main/web/mogura/mogura.js): キーで反射（モグラ叩き）
+- [web/uchiage/uchiage.js](https://github.com/Gashin0601/gashin-game/blob/main/web/uchiage/uchiage.js): 回転・軌道・敵 AI
+- [web/hiragana/hiragana.js](https://github.com/Gashin0601/gashin-game/blob/main/web/hiragana/hiragana.js): 物理演算（planck.js）
+- [web/onsen/](https://github.com/Gashin0601/gashin-game/tree/main/web/onsen): 3D（Three.js・別ページ）
+- [templates/canvas-game/game.js](https://github.com/Gashin0601/gashin-game/blob/main/templates/canvas-game/game.js): 新しいゲームのひな形
+
+## 背景
+- [docs/PROMPTS.md](https://github.com/Gashin0601/gashin-game/blob/main/docs/PROMPTS.md): 作者が AI に送ったプロンプトの全文
+- [docs/MAKING.md](https://github.com/Gashin0601/gashin-game/blob/main/docs/MAKING.md): 作り方・道具・iPhone Safari での確かめ方・ハマった所

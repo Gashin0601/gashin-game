@@ -2,14 +2,14 @@
 """美咲ゴシック(BDF)から、Web版で使う文字だけを抜き出して web/font.js にする。
 
 使い方: python3 tools/build_font.py
-  web/game.js と web/index.html に出てくる全文字＋ASCII を対象にする。
+  web/index.html と web/ の下の全 .js に出てくる全文字＋ASCII を対象にする（新しいゲームも自動）。
   文言を変えたら、もう一度これを流す（流さないと新しい字が「□」になる）。
 """
 from pathlib import Path
 import json
 
 ROOT = Path(__file__).resolve().parent.parent
-BDF = ROOT / "yukichi_mogura" / "assets" / "misaki_gothic.bdf"
+BDF = next(p for p in [ROOT / "yukichi_mogura" / "assets" / "misaki_gothic.bdf", ROOT / "original" / "keio-mogura-pyxel" / "assets" / "misaki_gothic.bdf"] if p.exists())
 OUT = ROOT / "web" / "font.js"
 ASCENT = 6
 
@@ -57,8 +57,11 @@ def to_cell(g):
 def main():
     glyphs = parse_bdf(BDF)
     text = ""
-    for f in ["index.html", "engine.js", "menu.js", "mogura/mogura.js", "sashi/sashi.js", "uchiage/uchiage.js", "hiragana/hiragana.js"]:
-        text += (ROOT / "web" / f).read_text(encoding="utf-8")
+    # index.html と web/ の下の全 .js（font.js・vendor・3D の onsen・*.min.js を除く）。新しいゲームも自動で入る
+    files = [ROOT / "web" / "index.html"] + sorted(p for p in (ROOT / "web").rglob("*.js")
+             if p.name != "font.js" and not p.name.endswith(".min.js") and "vendor" not in p.parts and "onsen" not in p.parts)
+    for f in files:
+        text += f.read_text(encoding="utf-8")
     chars = set(chr(c) for c in range(32, 127)) | {c for c in text if ord(c) >= 128}
     out, missing = {}, []
     for ch in sorted(chars):
