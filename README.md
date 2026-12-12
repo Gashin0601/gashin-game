@@ -1,6 +1,6 @@
 # GASHIN GAME
 
-**プロンプト1つで、このレベルのゲームが作れる。**
+**プロンプト1つで、こういうゲームが作れます。**
 
 iPhone のブラウザで、縦画面のまま遊ぶゲーム集です。下半分がキーボードのようなコントローラになっていて、画面に触らずに遊べます。
 
@@ -15,20 +15,20 @@ iPhone のブラウザで、縦画面のまま遊ぶゲーム集です。下半�
 ```text
 https://github.com/Gashin0601/gashin-game を読んで。AGENTS.md の手順で、
 「（遊びの説明を1〜3行）」というゲームを足して。
-他のゲームと同じトーンで、「このレベル」の条件を全部満たすまで止まらずに仕上げて。
+他のゲームと同じ作りで、AGENTS.md の仕上がりの条件を全部満たすまで止まらずに仕上げて。
 ```
 
 ターミナルから始めるなら、次の1行です（Claude Code の場合）。
 
 ```bash
-git clone https://github.com/Gashin0601/gashin-game.git && cd gashin-game && claude "AGENTS.md の手順で「（遊びの説明）」というゲームを足して。「このレベル」の条件を全部満たすまで止まらずに仕上げて"
+git clone https://github.com/Gashin0601/gashin-game.git && cd gashin-game && claude "AGENTS.md の手順で「（遊びの説明）」というゲームを足して。仕上がりの条件を全部満たすまで止まらずに仕上げて"
 ```
 
 自分用にコピーするなら、右上の **Use this template** を押します。公開は下のボタンからできます。`web/` を置くだけなので、どの静的ホスティングでも動きます。
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/Gashin0601/gashin-game)
 
-*Paste this repo's URL into an AI coding agent with a 1–3 line game idea. [AGENTS.md](AGENTS.md) tells it how to scaffold, which example to follow, the quality bar, and how to verify.*
+*Paste this repo's URL into an AI coding agent with a 1–3 line game idea. [AGENTS.md](AGENTS.md) tells it how to scaffold, which example to follow, the checklist, and how to verify.*
 
 ## ゲーム
 
@@ -64,7 +64,7 @@ docs/         作り方・土台の使い方・プロンプト全文・スクリ
 original/     KEIO MOGURA の元の Pyxel 版
 ```
 
-- [AGENTS.md](AGENTS.md) — AI 向けの入口と「このレベル」の条件
+- [AGENTS.md](AGENTS.md) — AI 向けの入口と仕上がりの条件
 - [docs/NEW_GAME.md](docs/NEW_GAME.md) — 新しいゲームの作り方（2D・3D）
 - [docs/ENGINE.md](docs/ENGINE.md) — 共通の土台の使い方
 - [docs/PROMPTS.md](docs/PROMPTS.md) — このゲーム集を作ったプロンプト全文

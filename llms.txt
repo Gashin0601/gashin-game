@@ -1,9 +1,9 @@
 # GASHIN GAME
 
-> iPhone のブラウザで縦画面のまま遊ぶミニゲーム集（256×256 のドット絵＋下半分がキーボード風のコントローラ・ビルド不要の HTML/Canvas/JS・3D は Three.js）。プロンプト1つでこのレベルのゲームが作れる。新しいゲームを足す手順と品質の条件は AGENTS.md。
+> iPhone のブラウザで縦画面のまま遊ぶミニゲーム集（256×256 のドット絵＋下半分がキーボード風のコントローラ・ビルド不要の HTML/Canvas/JS・3D は Three.js）。プロンプト1つで、こういうゲームが作れる。新しいゲームを足す手順と品質の条件は AGENTS.md。
 
 ## はじめに読む
-- [AGENTS.md](https://github.com/Gashin0601/gashin-game/blob/main/AGENTS.md): AI 向けの入口。地図と「このレベル」の条件
+- [AGENTS.md](https://github.com/Gashin0601/gashin-game/blob/main/AGENTS.md): AI 向けの入口。地図と仕上がりの条件
 - [docs/NEW_GAME.md](https://github.com/Gashin0601/gashin-game/blob/main/docs/NEW_GAME.md): 新しいゲームの作り方（2D は tools/new_game.py で1コマンド・3D は web/onsen が手本）
 - [docs/ENGINE.md](https://github.com/Gashin0601/gashin-game/blob/main/docs/ENGINE.md): 共通の土台 web/engine.js の使い方
 

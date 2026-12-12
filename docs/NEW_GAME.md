@@ -106,6 +106,6 @@ S_TITLE ──SPACE──▶ S_PLAY ──時間切れ/失敗──▶ S_RESULT 
 
 ## AI にこのリポジトリを渡す時の頼み方（例）
 
-> https://github.com/Gashin0601/gashin-game を読んで。AGENTS.md の手順で、「（遊びの説明を1〜3行）」というゲームを足して。このリポジトリの他のゲームと同じトーンで、「このレベル」の条件を全部満たすまで止まらずに仕上げて。
+> https://github.com/Gashin0601/gashin-game を読んで。AGENTS.md の手順で、「（遊びの説明を1〜3行）」というゲームを足して。このリポジトリの他のゲームと同じ作りで、AGENTS.md の仕上がりの条件を全部満たすまで止まらずに仕上げて。
 
 作者が実際に送った頼み方は [PROMPTS.md](PROMPTS.md) にあります。あれくらいの話し言葉で十分です。
