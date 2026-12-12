@@ -13,7 +13,8 @@ const Game = {
   state: S_TITLE, frame: 0, best: 0,
   reset() { this.state = S_TITLE; this.frame = 0; },
   start() {
-    this.state = S_COUNT; this.cf = 0;   // 3・2・1・GO! のあとで S_PLAY this.t = TIME; this.score = 0; this.x = W / 2; this.stars = []; this.pops = [];
+    // 3・2・1・GO! のあとで S_PLAY
+    this.state = S_COUNT; this.cf = 0; this.t = TIME; this.score = 0; this.x = W / 2; this.stars = []; this.pops = [];
     Sound.beep();
   },
 
