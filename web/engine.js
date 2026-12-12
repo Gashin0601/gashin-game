@@ -72,7 +72,7 @@ function textBig(cx, cy, s, col, scale = 3, pop = 0) {
   const k = scale * (1 + 0.35 * Math.max(0, Math.min(1, pop)));
   const w = textWidth(s), x0 = -w / 2, y0 = -4;
   ctx.save(); ctx.translate(Math.round(cx), Math.round(cy)); ctx.scale(k, k);
-  for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) text(x0 + dx / k * 2, y0 + dy / k * 2, s, "#000000");
+  for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) text(x0 + dx * 0.5, y0 + dy * 0.5, s, "#000000");
   text(x0, y0, s, col);
   ctx.restore();
 }
