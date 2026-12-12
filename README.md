@@ -6,7 +6,7 @@ iPhone のブラウザで、縦画面のまま遊ぶゲーム集です。下半�
 
 **▶ 遊ぶ: https://game.gashin.me**
 
-<img src="docs/screenshots/hero.png" alt="6本のゲーム" width="100%">
+<img src="docs/screenshots/hero.png" alt="5本のゲーム" width="100%">
 
 ## 作る
 
@@ -40,8 +40,8 @@ git clone https://github.com/Gashin0601/gashin-game.git && cd gashin-game && cla
 </tr>
 <tr>
 <td valign="top"><img src="docs/screenshots/hiragana.png" width="100%"><br><b>HIRAGANA BALANCE</b><br>落ちてくるひらがなの上に立って、何秒たっていられるか。</td>
-<td valign="top"><img src="docs/screenshots/onigiri.png" width="100%"><br><b>ONIGIRI CATCH</b><br>おにぎりをお皿で受ける。梅干しを取ると、お皿がぷるぷる震える。</td>
 <td valign="top"><img src="docs/screenshots/onsen.png" width="100%"><br><b>SHINOBI ONSEN</b><br>3D。温泉でくつろぐ猿に、うしろから忍び寄って肩をトントン。</td>
+<td></td>
 </tr>
 </table>
 
