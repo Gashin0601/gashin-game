@@ -6,20 +6,21 @@
 (() => {
 const ID = "__ID__";
 const TIME = 30 * FPS;                 // 制限時間（フレーム）。30fps 固定
-const S_TITLE = 0, S_PLAY = 1, S_RESULT = 2;
+const S_TITLE = 0, S_COUNT = 3, S_PLAY = 1, S_RESULT = 2;
 const COL = { bg: "#14183a", line: "#181d45", bar: "#00008b", star: "#ffff00", me: "#ff8c3a", white: "#ffffff", gray: "#808080", red: "#ff4040" };
 
 const Game = {
   state: S_TITLE, frame: 0, best: 0,
   reset() { this.state = S_TITLE; this.frame = 0; },
   start() {
-    this.state = S_PLAY; this.t = TIME; this.score = 0; this.x = W / 2; this.stars = []; this.pops = [];
+    this.state = S_COUNT; this.cf = 0;   // 3・2・1・GO! のあとで S_PLAY this.t = TIME; this.score = 0; this.x = W / 2; this.stars = []; this.pops = [];
     Sound.beep();
   },
 
   update() {
     this.frame++;
     if (this.state === S_TITLE) { if (Input.btnp("SPACE") || Input.anyTap()) this.start(); return; }
+    if (this.state === S_COUNT) { if (++this.cf % FPS === 0) Sound.beep(); if (this.cf >= 4 * FPS) this.state = S_PLAY; return; }
     if (this.state === S_RESULT) { if (this.frame - this.endF > 20 && (Input.btnp("SPACE") || Input.btnp("R"))) this.start(); return; }
 
     // あそび
@@ -60,6 +61,11 @@ const Game = {
     text(W - textWidth("のこり " + sec) - 4, 4, "のこり " + sec, sec <= 5 ? COL.red : COL.white);
     for (const s of this.stars) { circ(s.x, s.y, 3, COL.star); rect(s.x - 1, s.y - 1, 2, 2, COL.white); }
     for (const p of this.pops) text(p.x - 4, p.y - 24 + p.f, "+1", COL.star);
+    // 3・2・1・GO!（画面の真ん中・数字が変わるたびに少し大きく出る）と、残り5秒の赤い大きな数字
+    if (this.state === S_COUNT) {
+      const n = 3 - Math.floor(this.cf / FPS), pop = 1 - (this.cf % FPS) / 8;
+      textBig(W / 2, H / 2, n > 0 ? String(n) : "GO!", n > 0 ? COL.white : "#40e060", 5, pop);
+    } else if (this.state === S_PLAY && sec <= 5) textBig(W / 2, H / 2, String(sec), COL.red, 5, 1 - (this.t % FPS) / 8);
     rect(this.x - 12, 222, 24, 8, COL.me); rect(this.x - 10, 230, 20, 3, "#a04a10");
     if (this.state === S_RESULT) {
       rect(40, 90, W - 80, 70, "#000000"); rectb(40, 90, W - 80, 70, COL.star);
@@ -86,7 +92,7 @@ App.register(ID, {
   pad() {
     const s = Game.state;
     return {
-      SPACE: { sub: s === S_TITLE ? "スタート" : s === S_RESULT ? "もういちど" : "—", dim: s === S_PLAY },
+      SPACE: { sub: s === S_TITLE ? "スタート" : s === S_RESULT ? "もういちど" : "—", dim: s === S_PLAY || s === S_COUNT },
       LEFT: { sub: "ひだり", dim: s !== S_PLAY },
       RIGHT: { sub: "みぎ", dim: s !== S_PLAY },
       R: { sub: "リトライ", dim: s !== S_RESULT },

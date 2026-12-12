@@ -23,6 +23,7 @@
 | `text(x, y, s, col)` | 美咲ゴシック 8×8 で字を書く |
 | `textCenter(y, s, col)` | 横の真ん中に字を書く |
 | `textWidth(s)` | 字の幅（ドット） |
+| `textBig(cx, cy, s, col, scale?, pop?)` | (cx, cy) を中心に、大きく黒い縁取りつきで書く（3・2・1・点数）。`pop` に 1→0 と減る値を渡すと、少し大きく出てすぐ戻る。使い方はひな形の 3・2・1 |
 | `loadImage(key, src)` | 画像を読んで `IMG[key]` に入れる。`Promise` を返す |
 | `randint(a, b)` / `uniform(a, b)` / `choice(arr)` | 乱数（Pyxel と同じ名前） |
 

@@ -8,7 +8,7 @@
 
 出力: web/uchiage/sounds/*.wav（Pyxel 2.5.7 の出力そのまま = 22050 Hz / mono / 16bit）
 
-使い方（yukichi_mogura/ から。何度でも上書きで作り直せる）:
+使い方（リポジトリのいちばん上から。何度でも上書きで作り直せる）:
     python3 tools/make_uchiage_sounds.py
 
 メモ:

@@ -67,6 +67,15 @@ function text(x, y, s, col) {
   }
 }
 function textCenter(y, s, col) { text(Math.floor(W / 2 - textWidth(s) / 2), y, s, col); }
+// 大きな字（3・2・1・点数など）：(cx, cy) を中心に scale 倍・黒い縁取り。pop(0〜1) を渡すと少し大きく出てすぐ戻る
+function textBig(cx, cy, s, col, scale = 3, pop = 0) {
+  const k = scale * (1 + 0.35 * Math.max(0, Math.min(1, pop)));
+  const w = textWidth(s), x0 = -w / 2, y0 = -4;
+  ctx.save(); ctx.translate(Math.round(cx), Math.round(cy)); ctx.scale(k, k);
+  for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) text(x0 + dx / k * 2, y0 + dy / k * 2, s, "#000000");
+  text(x0, y0, s, col);
+  ctx.restore();
+}
 
 const IMG = {};
 function loadImage(key, src) {
