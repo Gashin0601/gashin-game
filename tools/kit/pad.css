@@ -1,0 +1,124 @@
+
+  :root {
+    --case: #1b1f4a;
+    --case-hi: #2a3070;
+    --plate: #0e1130;
+    --cap: #f3ead6;
+    --cap-side: #c9bc9c;
+    --cap-shadow: #6f6348;
+    --ink: #1b1f4a;
+    --yellow: #ffe14d;
+    --red: #ff4b4b;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden; background: var(--plate);
+    overscroll-behavior: none; touch-action: none;
+    -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+    font-family: -apple-system, "Hiragino Sans", "Hiragino Kaku Gothic ProN", sans-serif;
+  }
+  body { position: fixed; inset: 0; }
+  #app {
+    height: 100%; display: flex; flex-direction: column;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+
+  /* ---- 上：ゲーム画面（ブラウン管っぽい枠） ---- */
+  #screen-wrap {
+    flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center;
+    padding: 10px 10px 6px;
+  }
+  #screen {
+    display: block; image-rendering: pixelated; image-rendering: crisp-edges;
+    border-radius: 10px; background: #000;
+    box-shadow: 0 0 0 4px #000, 0 0 0 9px #3a3f78, 0 10px 30px rgba(0,0,0,.6);
+    touch-action: none; opacity: 0; transition: opacity .3s;
+  }
+  body.ready #screen { opacity: 1; }
+  #loading { position: absolute; color: #c8cdf5; font-weight: 800; font-size: 18px; letter-spacing: .1em; }
+  body.ready #loading { display: none; }
+
+  /* ---- 下：キーボード ---- */
+  #pad {
+    flex: 0 0 auto; position: relative;
+    margin: 6px 8px 10px; padding: 12px 12px 14px;
+    background: linear-gradient(180deg, var(--case-hi), var(--case));
+    border-radius: 22px;
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.12), inset 0 -4px 0 rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.5);
+  }
+  #pad::before, #pad::after { /* ねじ */
+    content: ""; position: absolute; top: 10px; width: 8px; height: 8px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #9aa0d0, #3a3f78);
+  }
+  #pad::before { left: 12px; } #pad::after { right: 12px; }
+  #pad.flash-good { animation: good .25s; }
+  #pad.flash-bad { animation: bad .6s; }
+  @keyframes good { 0% { box-shadow: 0 0 0 3px var(--yellow), 0 0 30px var(--yellow); } }
+  @keyframes bad {
+    0%, 100% { transform: none; }
+    15% { transform: translateX(-8px); box-shadow: 0 0 0 3px var(--red), 0 0 40px var(--red); }
+    35% { transform: translateX(8px); } 55% { transform: translateX(-5px); } 75% { transform: translateX(4px); }
+  }
+
+  .brand {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    color: #c8cdf5; font-size: 11px; font-weight: 800; letter-spacing: .25em; margin: -2px 0 10px;
+  }
+  .brand .led { width: 7px; height: 7px; border-radius: 50%; background: #3dff7a; box-shadow: 0 0 6px #3dff7a; }
+
+  .row { display: grid; gap: 10px; margin-bottom: 12px; }
+  .row:last-child { margin-bottom: 0; }
+  .row .key { height: clamp(78px, 15vh, 130px); }
+  .row.sys .key { height: clamp(56px, 9.5vh, 88px); }
+  .row.big .key { height: clamp(96px, 17vh, 150px); }
+  .brand-name[data-title]:not([data-title=""])::before { content: attr(data-title); }
+
+  .key {
+    position: relative; border: 0; padding: 0; margin: 0; cursor: pointer;
+    background: var(--cap); color: var(--ink); border-radius: 14px;
+    box-shadow: 0 7px 0 var(--cap-side), 0 9px 0 var(--cap-shadow), 0 12px 14px rgba(0,0,0,.45);
+    transform: translateY(0); transition: transform .05s, box-shadow .05s;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    touch-action: none; font: inherit;
+  }
+  .key::before { /* キートップのくぼみ */
+    content: ""; position: absolute; inset: 5px 6px 7px; border-radius: 10px;
+    background: linear-gradient(180deg, rgba(255,255,255,.55), rgba(0,0,0,.04));
+    pointer-events: none;
+  }
+  .key > * { position: relative; pointer-events: none; }
+  .key.down {
+    transform: translateY(7px);
+    box-shadow: 0 0 0 var(--cap-side), 0 2px 0 var(--cap-shadow), 0 3px 4px rgba(0,0,0,.45);
+  }
+  .key .legend { font-size: 34px; font-weight: 900; line-height: 1; }
+  .key .sub { font-size: 12px; font-weight: 700; opacity: .65; margin-top: 3px; }
+
+  /* 人が出ている穴のキーはランプが点く */
+  .key .lamp {
+    position: absolute; top: 9px; right: 10px; width: 9px; height: 9px; border-radius: 50%;
+    background: rgba(0,0,0,.15);
+  }
+  .key.lit .lamp { background: #ff8a00; box-shadow: 0 0 8px #ff8a00, 0 0 2px #fff inset; }
+
+  .key.wide .legend { font-size: 26px; letter-spacing: .3em; padding-left: .3em; }
+  .key.c1 { --cap: #ffd0d0; --cap-side: #e09a9a; --cap-shadow: #8a4b4b; }
+  .key.c2 { --cap: #fff0b8; --cap-side: #dcc56c; --cap-shadow: #85702a; }
+  .key.c3 { --cap: #c9f3cf; --cap-side: #84c98e; --cap-shadow: #3d7546; }
+  .key.c4 { --cap: #cfe0ff; --cap-side: #8aa7de; --cap-shadow: #3f5687; }
+  .key.left, .key.right, .key.up, .key.down-k { --cap: #ffe3b8; --cap-side: #d9ad6a; --cap-shadow: #7d5a26; }
+  .key.left .legend, .key.right .legend, .key.up .legend, .key.down-k .legend { font-size: 40px; }
+  .key.home { --cap: #d9dcf5; --cap-side: #9aa0d0; --cap-shadow: #4a4f80; }
+  .key.home .legend { font-size: 28px; }
+  .key.space .legend { font-size: 22px; letter-spacing: .3em; padding-left: .3em; }
+  .key.r .legend, .key.mute .legend { font-size: 24px; }
+  .key.dim { filter: saturate(.4) brightness(.8); }
+
+  /* 横向き：左にゲーム、右にキーボード */
+  @media (orientation: landscape) and (max-height: 600px) {
+    #app { flex-direction: row; }
+    #screen-wrap { padding: 8px; }
+    #pad { width: 46%; max-width: 460px; align-self: center; margin: 8px; }
+    .row .key { height: 26vh; }
+    .row.sys .key { height: 17vh; }
+  }

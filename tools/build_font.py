@@ -59,7 +59,7 @@ def main():
     text = ""
     # index.html と web/ の下の全 .js（font.js・vendor・3D の onsen・*.min.js を除く）。新しいゲームも自動で入る
     files = [ROOT / "web" / "index.html"] + sorted(p for p in (ROOT / "web").rglob("*.js")
-             if p.name != "font.js" and not p.name.endswith(".min.js") and "vendor" not in p.parts and "onsen" not in p.parts)
+             if p.name != "font.js" and not p.name.endswith(".min.js") and "vendor" not in p.parts and "onsen" not in p.parts and "kit" not in p.parts)
     for f in files:
         text += f.read_text(encoding="utf-8")
     chars = set(chr(c) for c in range(32, 127)) | {c for c in text if ord(c) >= 128}

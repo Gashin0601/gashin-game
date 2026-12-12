@@ -1,2 +1,6 @@
 /*
   X-Robots-Tag: noindex, nofollow, noarchive
+
+/kit/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600

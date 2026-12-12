@@ -1,6 +1,6 @@
 # GASHIN GAME（iPhone のブラウザで縦画面）— 開発メモ
 
-2D 5本＋3D 1本を最初の画面で選ぶ。新しいゲームの足し方は ../docs/NEW_GAME.md。
+2D 4本＋3D 1本を最初の画面で選ぶ。`kit/kit.js` は HTML 1枚のゲーム用（RECIPE.md の A）。新しいゲームの足し方は ../docs/NEW_GAME.md。
 ルール・確率・速度・演出は元の main.py と同じ数値。
 
 - 公開先: **https://game.gashin.me**（Cloudflare Workers の静的配信・`tools/deploy.sh`）。古い URL（keio-mogura.*.workers.dev / sfc-arcade.vercel.app / gashin-game.vercel.app / ゲーム.gashin.me）は転送のみ。検索エンジンには載せない（meta robots と `X-Robots-Tag`）

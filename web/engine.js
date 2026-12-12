@@ -236,7 +236,7 @@ const Pad = {
     const k = el.dataset.key;
     el.classList.add("down");
     if (k === "MUTE") { this.setMute(Sound.toggleMute()); this.active.set(pid, { k: null, el }); return; }
-    if (k === "HOME") { this.active.set(pid, { k: null, el }); App.go("menu"); return; }
+    if (k === "HOME") { this.active.set(pid, { k: null, el }); if (App.games.menu) App.go("menu"); return; }
     this.active.set(pid, { k, el });
     Input.down(k, "pt" + pid);
   },
@@ -305,20 +305,22 @@ const Pad = {
 const KEYMAP = {
   k: "K", e: "E", i: "I", o: "O", r: "R", " ": "SPACE", enter: "SPACE",
   arrowleft: "LEFT", arrowright: "RIGHT", a: "LEFT", d: "RIGHT", escape: "HOME", m: "MUTE",
-  arrowup: "UP", arrowdown: "DOWN", w: "UP", s: "DOWN",
+  arrowup: "UP", arrowdown: "DOWN", w: "UP", s: "DOWN", z: "A", x: "B",
 };
 window.addEventListener("keydown", (e) => {
-  const k = KEYMAP[(e.key || "").toLowerCase()];
+  const key = (e.key || "").toLowerCase();
+  const k = KEYMAP[key] || (/^[a-z]$/.test(key) && Pad.keys[key.toUpperCase()] ? key.toUpperCase() : null); // 下のキーにある英字はそのまま
   if (!k) return;
   e.preventDefault();
   if (e.repeat) return;
   Sound.unlock(); Pad.pressVisual(k, true);
   if (k === "MUTE") { Pad.setMute(Sound.toggleMute()); return; }
-  if (k === "HOME") { if (App.name !== "menu") App.go("menu"); return; }
+  if (k === "HOME") { if (App.games.menu && App.name !== "menu") App.go("menu"); return; }
   Input.down(k, "kb");
 });
 window.addEventListener("keyup", (e) => {
-  const k = KEYMAP[(e.key || "").toLowerCase()];
+  const key = (e.key || "").toLowerCase();
+  const k = KEYMAP[key] || (/^[a-z]$/.test(key) && Pad.keys[key.toUpperCase()] ? key.toUpperCase() : null);
   if (!k) return;
   Pad.pressVisual(k, false); Input.up(k, "kb");
 });
@@ -380,7 +382,7 @@ async function boot() {
   await Promise.race([Promise.all(loads), new Promise((r) => setTimeout(r, 4000))]);
   Pad.init();
   layout();
-  App.go("menu");
+  App.go(App.first || "menu"); // App.first＝メニューを持たないページ（kit/kit.js で作った HTML 1枚のゲーム）
   document.body.classList.add("ready");
   requestAnimationFrame(loop);
   Sound.startLoading();

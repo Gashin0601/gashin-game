@@ -21,7 +21,7 @@ files = ["./"]
 for d, _, fs in os.walk(web):
     for f in fs:
         rel = os.path.relpath(os.path.join(d, f), web).replace(os.sep, "/")
-        if f in skip or f.startswith(".") or rel.endswith(".md") or "/README" in rel or rel.startswith("vendor/") and rel.endswith(".txt"): continue
+        if f in skip or f.startswith(".") or rel.endswith(".md") or "/README" in rel or rel.startswith("vendor/") and rel.endswith(".txt") or rel.startswith("kit/"): continue
         files.append(rel)
 p = os.path.join(web, "sw.js"); s = open(p).read()
 s = s.replace('const VERSION = "dev";', "const VERSION = %s;" % json.dumps(ver)).replace("const FILES = [];", "const FILES = %s;" % json.dumps(sorted(files), ensure_ascii=False))

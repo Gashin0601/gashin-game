@@ -2,10 +2,11 @@
 
 あなた（AI）がこのリポジトリを渡されたら、たいてい頼まれるのは「**こういうゲームをもう1本作って**」です。次の順に読めば、すぐ作り始められます。
 
-1. このファイル（全体の地図と仕上がりの条件）
-2. [docs/NEW_GAME.md](docs/NEW_GAME.md)（作り方の手順・2D と 3D）
-3. [docs/ENGINE.md](docs/ENGINE.md)（共通の土台 `web/engine.js` の使い方）
-4. 手本のゲームのソース。作りたいものに近い1本を読む
+1. [RECIPE.md](RECIPE.md)（ゲームを作る工程の全部。決める・絵・音・組む・手応え・難しさ・確かめる）
+2. このファイル（リポジトリに足す時の地図と仕上がりの条件）
+3. [docs/NEW_GAME.md](docs/NEW_GAME.md)（作り方の手順・2D と 3D）
+4. [docs/ENGINE.md](docs/ENGINE.md)（共通の土台 `web/engine.js` の使い方）
+5. 手本のゲームのソース。作りたいものに近い1本を読む
    - キーで反射：`web/mogura/mogura.js`
    - 回転・軌道・敵 AI：`web/uchiage/uchiage.js`
    - 物理演算：`web/hiragana/hiragana.js`
