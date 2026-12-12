@@ -1,31 +1,23 @@
 # GASHIN GAME
 
-**プロンプト1つで、こういうゲームが作れます。**
-
-iPhone のブラウザで、縦画面のまま遊ぶゲーム集です。下半分がキーボードのようなコントローラになっていて、画面に触らずに遊べます。
+iPhone のブラウザで遊べるミニゲーム集です。
 
 **▶ 遊ぶ: https://game.gashin.me**
 
-<img src="docs/screenshots/hero.png" alt="5本のゲーム" width="100%">
+<img src="docs/screenshots/hero.png" alt="ゲームの画面" width="100%">
 
-## 作る
+## AI で作る
 
-次の文を、そのまま AI に送ってください。ChatGPT・Claude・Gemini のチャットでも、Claude Code や Codex でも動きます。書きかえるのは最後の1行だけです。
+このプロンプトを AI に渡すと、こういうゲームが作れます。最後の行を、作りたいゲームに変えてください。
 
 ```text
 https://raw.githubusercontent.com/Gashin0601/gashin-game/main/RECIPE.md を読んで、その手順どおりにゲームを1本作って。
 作るゲーム：ねこが、空から落ちてくる魚をおなかで受ける
 ```
 
-チャットの AI は、HTML を1枚返します。保存してブラウザで開けば、iPhone でもそのまま遊べます。リポジトリを触れる AI は、このリポジトリのメニューに1本足します。
-
-ゲームを作る工程（決める・絵・音・組む・手応え・難しさ・確かめる）は、全部 [RECIPE.md](RECIPE.md) に書いてあります。HTML 1枚で作る時は、[`kit.js`](web/kit/) の1行で、画面・コントローラ・字・音がそろいます。見本は [examples/star-catch.html](examples/star-catch.html) です。
-
-自分用にコピーするなら、右上の **Use this template** を押します。公開は下のボタンからできます。`web/` を置くだけなので、どの静的ホスティングでも動きます。
-
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/Gashin0601/gashin-game)
 
-*Send the two lines above to any AI (ChatGPT, Claude, Gemini, Claude Code, Codex…), changing only the last line. [RECIPE.md](RECIPE.md) defines every step, and chat AIs return a single HTML file built on `kit.js`.*
+*A collection of mini games for the iPhone browser. Give the prompt above to any AI to make one like these.*
 
 ## ゲーム
 
@@ -59,7 +51,7 @@ templates/    新しいゲームのひな形
 examples/     HTML 1枚のゲームの見本（kit.js を使う）
 RECIPE.md     ゲームを1本作る工程（どの AI にも渡せる）
 AGENTS.md     AI 向けの入口（CLAUDE.md・llms.txt・.claude/skills も同じ所を指す）
-docs/         作り方・土台の使い方・プロンプト全文・スクリーンショット
+docs/         作り方・土台の使い方・スクリーンショット
 original/     KEIO MOGURA の元の Pyxel 版
 ```
 
@@ -67,7 +59,6 @@ original/     KEIO MOGURA の元の Pyxel 版
 - [AGENTS.md](AGENTS.md) — リポジトリに足す時の手順
 - [docs/NEW_GAME.md](docs/NEW_GAME.md) — 新しいゲームの作り方（2D・3D）
 - [docs/ENGINE.md](docs/ENGINE.md) — 共通の土台の使い方
-- [docs/PROMPTS.md](docs/PROMPTS.md) — このゲーム集を作ったプロンプト全文
 - [docs/MAKING.md](docs/MAKING.md) — 道具・iPhone での確かめ方・ハマった所
 
 ## ライセンス
